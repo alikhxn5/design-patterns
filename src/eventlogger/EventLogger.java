@@ -64,4 +64,8 @@ public class EventLogger {
         }
         return filtered;
     }
+
+    public void addDestination(LogDestination destination){
+        destinations.add(destination);
+    }
 }

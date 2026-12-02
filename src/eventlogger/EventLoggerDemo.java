@@ -20,6 +20,10 @@ public class EventLoggerDemo {
         printAll(logger.getHistory());
         System.out.println("\nErrors only:");
         printAll(logger.getHistory(LogLevel.ERROR));
+
+        System.out.println();
+        logger.addDestination(new FileDestination("app.log"));
+        logger.info("This entry goes to the console along with app.log");
     }
 
     private static void printAll(List<String> entries){
