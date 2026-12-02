@@ -1,6 +1,6 @@
 package eventlogger;
+import java.util.List;
 
-import jdk.jfr.Event;
 
 public class EventLoggerDemo {
 
@@ -15,5 +15,16 @@ public class EventLoggerDemo {
         logger.debug("Loading configuration");
         logger.warning("Config file not found, using default");
         logger.error("Could not connect to the database");
+
+        System.out.println("\nFull history:");
+        printAll(logger.getHistory());
+        System.out.println("\nErrors only:");
+        printAll(logger.getHistory(LogLevel.ERROR));
+    }
+
+    private static void printAll(List<String> entries){
+        for(String entry : entries){
+            System.out.println(entry);
+        }
     }
 }

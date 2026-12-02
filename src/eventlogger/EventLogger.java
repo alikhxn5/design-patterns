@@ -1,11 +1,15 @@
 package eventlogger;
 
+import java.util.ArrayList;
+import java.util.List;
+
 // singleton implementation. There is only ever one EventLogger and every
 // app gets it through getInstance(), so logging stays consistent.
 public class EventLogger {
 
     //only instance
     private static EventLogger instance;
+    private final List<String> history = new ArrayList<>();
 
     private EventLogger(){
     }
@@ -17,9 +21,11 @@ public class EventLogger {
         return instance;
     }
 
-    // log a msg w/ a severity lvl (user story 2)
-    public void log(LogLevel level, String message){
-        System.out.println("[" + level + "] " + message);
+    // log a msg w/ a severity lvl + keep history (user story 2 + 3)
+    public void log(LogLevel level, String message) {
+        String entry = "[" + level + "] " + message;
+        history.add(entry);
+        System.out.println(entry);
     }
 
     public void debug(String message){
@@ -36,5 +42,21 @@ public class EventLogger {
 
     public void error(String message){
         log(LogLevel.ERROR, message);
+    }
+
+    // returns a copy, no accidental changes to real history by callers
+    public List<String> getHistory(){
+        return new ArrayList<>(history);
+    }
+
+
+    public List<String> getHistory(LogLevel level){
+        List<String> filtered = new ArrayList<>();
+        for(String entry: history){
+            if(entry.startsWith("[" + level + "]")){
+                filtered.add(entry);
+            }
+        }
+        return filtered;
     }
 }
