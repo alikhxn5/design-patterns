@@ -12,4 +12,9 @@ public class SmsDecorator extends NotifierDecorator{
         super.send(message);
         System.out.println("[SMS] " + message);
     }
+
+    @Override
+    public String getChannels(){
+        return super.getChannels() + ", SMS";
+    }
 }

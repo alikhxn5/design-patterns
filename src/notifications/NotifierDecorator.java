@@ -12,4 +12,9 @@ public abstract class NotifierDecorator implements Notifier{
     public void send(String message){
         wrapped.send(message);
     }
+
+    @Override
+    public String getChannels(){
+        return wrapped.getChannels();
+    }
 }

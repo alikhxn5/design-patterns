@@ -11,4 +11,9 @@ public class EmailDecorator extends NotifierDecorator{
         super.send(message);
         System.out.println("[EMAIL] " + message);
     }
+
+    @Override
+    public String getChannels() {
+        return super.getChannels() + ", EMAIL";
+    }
 }

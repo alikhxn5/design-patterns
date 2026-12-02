@@ -7,4 +7,8 @@ public class BasicNotifier implements Notifier{
     public void send(String message){
         System.out.println("[Basic] " + message);
     }
+    @Override
+    public String getChannels(){
+        return "Basic";
+    }
 }

@@ -12,4 +12,9 @@ public class SlackDecorator extends NotifierDecorator{
         System.out.println("[Slack] " + message);
     }
 
+    @Override
+    public String getChannels(){
+        return super.getChannels() + ", SLACK";
+    }
+
 }
