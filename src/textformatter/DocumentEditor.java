@@ -1,5 +1,6 @@
 package textformatter;
-
+import java.io.FileWriter;
+import java.io.IOException;
 
 // holds the document and the current format
 public class DocumentEditor {
@@ -19,5 +20,14 @@ public class DocumentEditor {
 
     public void setFormatter(FormatStrategy formatter){
         this.formatter = formatter;
+    }
+
+    public String save(String fileName) throws IOException{
+        String fullName = fileName + formatter.getExtension();
+
+        try(FileWriter writer = new FileWriter(fullName)){
+            writer.write(preview());
+        }
+        return fullName;
     }
 }
