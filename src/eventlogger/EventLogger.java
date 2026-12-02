@@ -16,6 +16,7 @@ public class EventLogger {
     private final List<String> history = new ArrayList<>();
     private final List<LogDestination> destinations = new ArrayList<>();
     private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss-SSS");
+    private static final DateTimeFormatter ENTRY_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private EventLogger(){
         destinations.add(new ConsoleDestination());
@@ -30,7 +31,7 @@ public class EventLogger {
 
     // log a msg w/ a severity lvl + keep history + send to every destination (user story 2 + 3 + 4)
     public void log(LogLevel level, String message) {
-        String entry = "[" + level + "] " + message;
+        String entry = "[" + level + "] [" + LocalDateTime.now().format(ENTRY_TIME) + "] " + message;
         history.add(entry);
 
         for(LogDestination destination : destinations){
