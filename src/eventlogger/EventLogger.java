@@ -10,8 +10,10 @@ public class EventLogger {
     //only instance
     private static EventLogger instance;
     private final List<String> history = new ArrayList<>();
+    private final List<LogDestination> destinations = new ArrayList<>();
 
     private EventLogger(){
+        destinations.add(new ConsoleDestination());
     }
 
     public static EventLogger getInstance(){
@@ -21,11 +23,14 @@ public class EventLogger {
         return instance;
     }
 
-    // log a msg w/ a severity lvl + keep history (user story 2 + 3)
+    // log a msg w/ a severity lvl + keep history + send to every destination (user story 2 + 3 + 4)
     public void log(LogLevel level, String message) {
         String entry = "[" + level + "] " + message;
         history.add(entry);
-        System.out.println(entry);
+
+        for(LogDestination destination : destinations){
+            destination.write(entry);
+        }
     }
 
     public void debug(String message){
