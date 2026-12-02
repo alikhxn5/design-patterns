@@ -16,7 +16,8 @@ public class TextFormatterDemo {
         FormatStrategy[] formats = {
                 new PlainTextFormatter(),
                 new HtmlFormatter(),
-                new MarkdownFormatter()
+                new MarkdownFormatter(),
+                new JsonFormatter()
         };
 
         for (FormatStrategy format : formats){
