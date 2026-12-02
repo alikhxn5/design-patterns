@@ -11,5 +11,9 @@ public class NotificationDemo {
         new SmsDecorator(new BasicNotifier()).send("Your login code is 12345");
         new EmailDecorator(new BasicNotifier()).send("Your monthly bills are ready");
         new SlackDecorator(new BasicNotifier()).send("Deploy finished");
+        // stacking decorators for user story 7
+        System.out.println("\n+-+ Stacked: SMS + Email +-+");
+        Notifier stacked = new EmailDecorator(new SmsDecorator(new BasicNotifier()));
+        stacked.send("Your password was changed!");
     }
 }
