@@ -6,5 +6,8 @@ public class NotificationDemo {
         System.out.println("+-+ Basic Only +-+");
         Notifier basic = new BasicNotifier();
         basic.send("Free Hotdogs 12/30/27 @ 11 PM");
+
+        System.out.println("\n+-+ One channel at a time +-+");
+        new SmsDecorator(new BasicNotifier()).send("Your login code is 12345");
     }
 }
