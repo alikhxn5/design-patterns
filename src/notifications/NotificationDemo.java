@@ -29,6 +29,11 @@ public class NotificationDemo {
         service.enable(Channel.EMAIL);
         service.sendNotification("Iteration #49 failed");
 
+        // US6: WhatsApp was added later without changing any other channel
+        System.out.println("\n+-_ WhatsApp added +-+");
+        service.enable(Channel.WHATSAPP);
+        service.sendNotification("Server CPU above 90%");
+
         // user story 9
         // see which channels were used for each alert
         System.out.println("\n+-+ Notification history +-+");

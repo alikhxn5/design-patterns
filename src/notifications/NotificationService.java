@@ -52,6 +52,9 @@ public class NotificationService {
                 case SLACK:
                     notifier = new SlackDecorator(notifier);
                     break;
+                case WHATSAPP:
+                    notifier = new WhatsAppDecorator(notifier);
+                    break;
             }
         }
         return notifier;

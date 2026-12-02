@@ -4,5 +4,6 @@ package notifications;
 public enum Channel {
     SMS,
     EMAIL,
-    SLACK
+    SLACK,
+    WHATSAPP
 }
