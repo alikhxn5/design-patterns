@@ -2,6 +2,10 @@ package eventlogger;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 // singleton implementation. There is only ever one EventLogger and every
 // app gets it through getInstance(), so logging stays consistent.
@@ -11,6 +15,7 @@ public class EventLogger {
     private static EventLogger instance;
     private final List<String> history = new ArrayList<>();
     private final List<LogDestination> destinations = new ArrayList<>();
+    private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss-SSS");
 
     private EventLogger(){
         destinations.add(new ConsoleDestination());
@@ -67,5 +72,17 @@ public class EventLogger {
 
     public void addDestination(LogDestination destination){
         destinations.add(destination);
+    }
+
+    public String archive() throws IOException{
+        String fileName= "archive-" + LocalDateTime.now().format(FILE_TIME) + ".log";
+
+        try(FileWriter writer = new FileWriter(fileName)){
+            for(String entry: history){
+                writer.write(entry + System.lineSeparator());
+            }
+        }
+        history.clear();
+        return fileName;
     }
 }

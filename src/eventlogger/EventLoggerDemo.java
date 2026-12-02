@@ -1,10 +1,12 @@
 package eventlogger;
+
 import java.util.List;
+import java.io.IOException;
 
 
 public class EventLoggerDemo {
 
-    public static void main(String[] args){
+    public static void main(String[] args) throws IOException{
 
         // both vars point to the exact same object (user story1)
         EventLogger logger = EventLogger.getInstance();
@@ -24,6 +26,10 @@ public class EventLoggerDemo {
         System.out.println();
         logger.addDestination(new FileDestination("app.log"));
         logger.info("This entry goes to the console along with app.log");
+
+        String archiveFile = logger.archive();
+        System.out.println("\nArchived to " + archiveFile
+        + ". History now has " + logger.getHistory().size() + " entries.");
     }
 
     private static void printAll(List<String> entries){
