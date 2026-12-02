@@ -13,6 +13,14 @@ public class NotificationService {
         enabledChannels.addAll(Arrays.asList(channels));
     }
 
+    public void enable(Channel channel){
+        enabledChannels.add(channel);
+    }
+
+    public void disable(Channel channel){
+        enabledChannels.remove(channel);
+    }
+
     public void sendNotification(String message){
         Notifier notifier = buildNotifier();
         notifier.send(message);

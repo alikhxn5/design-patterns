@@ -16,9 +16,16 @@ public class NotificationDemo {
         Notifier stacked = new EmailDecorator(new SmsDecorator(new BasicNotifier()));
         stacked.send("Your password was changed!");
 
+        // user story 5
         System.out.println("\n+-+ Preferences: SMS + Slack +-+");
         NotificationService service = new NotificationService();
         service.setPreferences(Channel.SMS, Channel.SLACK);
         service.sendNotification("The review on iteration #48 passed");
+
+        //user story 10
+        System.out.println("\n+-+ Slack off, Email on +-+");
+        service.disable(Channel.SLACK);
+        service.enable(Channel.EMAIL);
+        service.sendNotification("Iteration #49 failed");
     }
 }
