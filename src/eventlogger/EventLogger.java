@@ -31,7 +31,7 @@ public class EventLogger {
 
     // log a msg w/ a severity lvl + keep history + send to every destination (user story 2 + 3 + 4)
     public void log(LogLevel level, String message) {
-        String entry = "[" + level + "] [" + LocalDateTime.now().format(ENTRY_TIME) + "] " + message;
+        String entry = formatEntry(level, message);
         history.add(entry);
 
         for(LogDestination destination : destinations){
@@ -93,5 +93,10 @@ public class EventLogger {
 
     public void clearDestinations(){
         destinations.clear();
+    }
+
+    private String formatEntry(LogLevel level, String message){
+        String timestamp = LocalDateTime.now().format(ENTRY_TIME);
+        return "[" + level + "] [" + timestamp + "] [" + message;
     }
 }
