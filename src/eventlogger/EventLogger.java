@@ -85,4 +85,12 @@ public class EventLogger {
         history.clear();
         return fileName;
     }
+
+    public void removeDestination(LogDestination destination){
+        destinations.remove(destination);
+    }
+
+    public void clearDestinations(){
+        destinations.clear();
+    }
 }

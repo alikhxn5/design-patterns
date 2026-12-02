@@ -30,6 +30,16 @@ public class EventLoggerDemo {
         String archiveFile = logger.archive();
         System.out.println("\nArchived to " + archiveFile
         + ". History now has " + logger.getHistory().size() + " entries.");
+
+        // change destinations while the program is running (user story 8)
+        System.out.println();
+        ConsoleDestination console = new ConsoleDestination();
+        logger.clearDestinations();
+        logger.addDestination(console);
+        logger.info("Only the console is active now");
+        logger.removeDestination(console);
+        logger.addDestination(new FileDestination("app.log"));
+        logger.info("Only app.log is active now, so this won't print here");
     }
 
     private static void printAll(List<String> entries){
