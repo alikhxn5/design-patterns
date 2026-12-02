@@ -10,5 +10,10 @@ public class EventLoggerDemo {
         EventLogger logger = EventLogger.getInstance();
         EventLogger sameLogger = EventLogger.getInstance();
         System.out.println("Is this the same instance? " + (logger == sameLogger));
+
+        logger.info("Application started");
+        logger.debug("Loading configuration");
+        logger.warning("Config file not found, using default");
+        logger.error("Could not connect to the database");
     }
 }
