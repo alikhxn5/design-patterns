@@ -40,6 +40,10 @@ public class EventLoggerDemo {
         logger.removeDestination(console);
         logger.addDestination(new FileDestination("app.log"));
         logger.info("Only app.log is active now, so this won't print here");
+
+        logger.addDestination(console);
+        logger.addDestination(new RemoteDestination("https://logs.example.com"));
+        logger.error("Payment service timed out");
     }
 
     private static void printAll(List<String> entries){
