@@ -10,5 +10,6 @@ public class NotificationDemo {
         System.out.println("\n+-+ One channel at a time +-+");
         new SmsDecorator(new BasicNotifier()).send("Your login code is 12345");
         new EmailDecorator(new BasicNotifier()).send("Your monthly bills are ready");
+        new SlackDecorator(new BasicNotifier()).send("Deploy finished");
     }
 }
