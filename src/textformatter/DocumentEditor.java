@@ -16,4 +16,8 @@ public class DocumentEditor {
     public String preview(){
         return formatter.format(document);
     }
+
+    public void setFormatter(FormatStrategy formatter){
+        this.formatter = formatter;
+    }
 }
